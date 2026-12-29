@@ -21,13 +21,21 @@ td{padding:10px 4px;border-bottom:1px solid #eee;text-align:center;vertical-alig
 .mini{width:42px;height:42px;object-fit:cover;border-radius:8px;border:1px solid #ccc;display:block;margin:4px auto}
 .loc{font-size:10px;color:#001a4d;text-decoration:none;font-weight:bold;display:block}
 .hora{font-weight:bold}
+.aviso{background:#fff3cd;border:1px solid #ffcc00;padding:10px;margin:10px;border-radius:10px;font-size:12px;text-align:center;display:none}
 </style>
 </head>
 <body>
 <div class="top">
 <b>📊 GRATIFLUXO PONTOS</b><br>
 <small style="color:#7ab8ff">Ponto com Foto + Localização em Tudo</small><br>
-<small id="relogio" style="color:#ffcc00"></small>
+<small id="relogio" style="color:#ffcc00"></small><br>
+<small id="statusLoc" style="color:#ffcc00;font-size:11px">📍 Localização: verificando...</small>
+</div>
+
+<div id="avisoBalao" class="aviso">⚠️ Fecha o balão do JetMAX / bolhas de outros apps e aperta em <b>Ativar Localização</b> de novo.</div>
+
+<div style="padding:10px 10px 0;background:#fff">
+<button class="btn" style="width:100%;background:#00c853;color:#fff" onclick="ativarLocalizacao()">📍 ATIVAR LOCALIZAÇÃO ANTES DE BATER O PONTO</button>
 </div>
 
 <div class="controles">
@@ -60,13 +68,45 @@ td{padding:10px 4px;border-bottom:1px solid #eee;text-align:center;vertical-alig
 
 <script>
 let tipoPendente = '';
+let ultimaPos = null;
 
+// BOTÃO SEPARADO PRA PEDIR PERMISSÃO UMA VEZ SÓ - RESOLVE O ERRO DO BALÃO
+function ativarLocalizacao(){
+  document.getElementById('avisoBalao').style.display='none';
+  if(!navigator.geolocation){
+    document.getElementById('statusLoc').textContent='📍 Localização: não suportada neste aparelho';
+    return;
+  }
+  document.getElementById('statusLoc').textContent='📍 Pedindo permissão... fecha os balões!';
+  navigator.geolocation.getCurrentPosition(pos=>{
+    ultimaPos = pos.coords;
+    document.getElementById('statusLoc').textContent='✅ Localização ATIVADA';
+    alert('Localização ativada! Agora pode bater o ponto tranquilo.');
+  }, (erro)=>{
+    document.getElementById('statusLoc').textContent='❌ Localização bloqueada - fecha os balões';
+    document.getElementById('avisoBalao').style.display='block';
+    alert('Fecha o balão do JetMAX e as bolhas, depois aperta ATIVAR LOCALIZAÇÃO de novo.');
+  }, {enableHighAccuracy:true, timeout:8000});
+}
+
+// AGORA BATER NÃO PEDE PERMISSÃO DO ZERO, USA A QUE JÁ FOI ATIVADA
 function bater(tipo){
  tipoPendente = tipo;
+ // Se já tem posição salva, usa ela na hora, sem travar
+ if(ultimaPos){
+   salvarPonto(tipo, ultimaPos.latitude, ultimaPos.longitude);
+   return;
+ }
+ // Se ainda não ativou, tenta pegar mas não trava se falhar
  if(navigator.geolocation){
    navigator.geolocation.getCurrentPosition(pos => {
+     ultimaPos = pos.coords;
+     document.getElementById('statusLoc').textContent='✅ Localização ATIVADA';
      salvarPonto(tipo, pos.coords.latitude, pos.coords.longitude);
-   }, () => { salvarPonto(tipo, null, null); }, {enableHighAccuracy:true, timeout:5000});
+   }, () => {
+     document.getElementById('avisoBalao').style.display='block';
+     salvarPonto(tipo, null, null);
+   }, {enableHighAccuracy:true, timeout:5000});
  } else { salvarPonto(tipo, null, null); }
 }
 
@@ -81,9 +121,12 @@ function salvarPonto(tipo, lat, lng){
  if(lat) dados[data].locais[chave] = {lat, lng, link:`https://www.google.com/maps?q=${lat},${lng}`};
  localStorage.setItem('gratifluxo_pontos_v1',JSON.stringify(dados));
  render();
- if(confirm('Bateu '+tipo.toUpperCase()+' às '+hora+'! Quer tirar foto de prova?')){
-   document.getElementById('camera').click();
- } else { alert(tipo.toUpperCase()+' '+hora+' ok!'); }
+ // Espera 500ms pra não abrir 2 janelas juntas e o Android bloquear
+ setTimeout(()=>{
+   if(confirm('Bateu '+tipo.toUpperCase()+' às '+hora+'! Quer tirar foto de prova?')){
+     document.getElementById('camera').click();
+   } else { alert(tipo.toUpperCase()+' '+hora+' ok!'); }
+ }, 500);
 }
 
 document.getElementById('camera').addEventListener('change', function(e){
@@ -118,8 +161,6 @@ function calc(r){
  if(r.entrada&&r.almoco_ida){let tot=toM(r.almoco_ida)-toM(r.entrada);return String(Math.floor(tot/60)).padStart(2,'0')+':'+String(tot%60).padStart(2,'0')+'*';}
  return '--:--';
 }
-
-// AGORA MOSTRA FOTO + LOCAL EM CADA HORÁRIO
 function celula(r, chave){
  if(!r[chave]) return '-';
  let html = `<span class="hora">${r[chave]}</span>`;
@@ -127,7 +168,6 @@ function celula(r, chave){
  if(r.locais && r.locais[chave]) html += `<a class="loc" target="_blank" href="${r.locais[chave].link}">📍 Mapa</a>`;
  return html;
 }
-
 function render(){
  let dados=JSON.parse(localStorage.getItem('gratifluxo_pontos_v1')||'{}');
  let tb=document.getElementById('tbody');
