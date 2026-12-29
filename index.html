@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gratifluxo - Estilo Nexus + Holerite</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b1e3f">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f4f7;font-family:Arial;padding-bottom:90px}
 .topo{background:#0b1e3f;color:#fff;padding:18px 16px 22px;border-radius:0 0 24px 24px}
@@ -51,7 +53,6 @@
   <button class="btn-sec" style="background:#e6f9ed;color:#0a7a33;width:100%;margin-top:10px" onclick="ativarLocalizacao()">📍 ATIVAR LOCALIZAÇÃO</button>
 </div>
 
-<!-- RESUMO MENSAL P/ HOLERITE -->
 <div class="resumo" id="resumoMensal"></div>
 
 <div class="card">
@@ -86,7 +87,7 @@
   <div><b>🏠<br>Início</b></div>
   <div onclick="window.scrollTo({top:200,behavior:'smooth'})">🕐<br>Ponto</div>
   <div onclick="exportarZap()">📲<br>Enviar</div>
-  <div onclick="alert('Gratifluxo v3 - R$ 8,00/hora')">⚙️<br>Mais</div>
+  <div onclick="alert('Gratifluxo v4 - R$ 8,00/hora')">⚙️<br>Mais</div>
 </div>
 
 <input type="file" id="camera" accept="image/*" capture="environment" style="display:none">
@@ -154,19 +155,25 @@ function calc(r){
   if(r.entrada&&r.almoco_ida){let tot=toM(r.almoco_ida)-toM(r.entrada);return String(Math.floor(tot/60)).padStart(2,'0')+':'+String(tot%60).padStart(2,'0')+'*';}
   return '--:--';
 }
+// CORRIGIDO - NÃO DÁ MAIS NaN
 function calcMin(r){
-  let t=calc(r); if(!t.includes(':')||t.includes('*')) return 0;
-  let [h,m]=t.split(':').map(Number); return h*60+m;
+  let t=calc(r);
+  if(!t || t==='--:--' || t.includes('*') || t.includes('NaN')) return 0;
+  let partes=t.split(':');
+  let h=parseInt(partes[0]); let m=parseInt(partes[1]);
+  if(isNaN(h)||isNaN(m)) return 0;
+  return h*60+m;
 }
 function resumoMensalHTML(){
   let dados=JSON.parse(localStorage.getItem('gratifluxo_pontos_v1')||'{}');
   let lista=Object.values(dados);
   let dias=lista.filter(r=>r.entrada).length;
   let totalMin=0; lista.forEach(r=> totalMin+=calcMin(r));
+  if(isNaN(totalMin)) totalMin=0;
   let horas=Math.floor(totalMin/60); let mins=totalMin%60;
-  let totalHorasDec = totalMin/60;
-  let salario = totalHorasDec * VALOR_HORA;
-  let media = dias ? (totalMin/dias/60).toFixed(1) : 0;
+  let salario=(totalMin/60)*VALOR_HORA;
+  if(isNaN(salario)) salario=0;
+  let media=dias ? (totalMin/dias/60).toFixed(1) : '0.0';
   return `<b>📊 RESUMO DO MÊS - P/ HOLERITE</b><br><br>
   📅 Dias trabalhados: <b>${dias}</b><br>
   ⏰ Total de horas: <b>${String(horas).padStart(2,'0')}:${String(mins).padStart(2,'0')}</b><br>
@@ -186,7 +193,7 @@ function linha(label,chave,r){
 function render(){
   let dados=JSON.parse(localStorage.getItem('gratifluxo_pontos_v1')||'{}');
   let lista=Object.values(dados).sort((a,b)=>{let [da,ma,aa]=a.data.split('/');let [db,mb,ab]=b.data.split('/');return new Date(aa,ma-1,da)-new Date(ab,mb-1,db)});
-  document.getElementById('resumoMensal').innerHTML = resumoMensalHTML();
+  document.getElementById('resumoMensal').innerHTML=resumoMensalHTML();
   document.getElementById('lista').innerHTML=lista.length?lista.map(r=>`<div style="margin-bottom:14px"><b>${r.data} - ${r.dia} • Total: ${calc(r)}</b>${linha('🟢 Entrada','entrada',r)}${linha('🍽️ Almoço Saída','almoco_ida',r)}${linha('↩️ Almoço Volta','almoco_volta',r)}${linha('🔴 Saída','saida',r)}</div>`).join(''):'<p style="color:#888;text-align:center">Nenhum ponto ainda</p>';
 }
 function exportarCSV(){
@@ -212,6 +219,12 @@ function restaurar(i){let f=i.files[0];if(!f)return;let r=new FileReader();r.onl
 function limpar(){if(confirm('Zerar? Faça backup!')){localStorage.removeItem('gratifluxo_pontos_v1');render();}}
 function tick(){let d=new Date(); document.getElementById('relogio').textContent=d.toLocaleTimeString('pt-BR'); document.getElementById('dataHoje').textContent=d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});}
 setInterval(tick,1000); tick(); render();
+</script>
+<script>
+// REGISTRA O SW.JS PRA CONSEGUIR INSTALAR
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('./sw.js').catch(()=>{});
+}
 </script>
 </body>
 </html>
