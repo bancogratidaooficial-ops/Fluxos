@@ -3,47 +3,63 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gratifluxo - Estilo Nexus + Holerite</title>
+<title>Gratifluxo</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0b1e3f">
+<meta name="theme-color" content="#0a1930">
+<link rel="icon" href="icon.png">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f2f4f7;font-family:Arial;padding-bottom:90px}
-.topo{background:#0b1e3f;color:#fff;padding:18px 16px 22px;border-radius:0 0 24px 24px}
-.perfil{display:flex;align-items:center;gap:12px}
-.avatar{width:58px;height:58px;border-radius:50%;background:#ffcc00;color:#000;font-size:24px;font-weight:900;display:flex;align-items:center;justify-content:center;border:3px solid #fff;overflow:hidden}
-.relogio-box{background:#fff;margin:-10px 14px 0;padding:16px;border-radius:18px;box-shadow:0 4px 16px #0001;text-align:center}
-.relogio-big{font-size:42px;font-weight:900;color:#0b1e3f}
+*{box-sizing:border-box}body{margin:0;background:#0a1930;font-family:Arial;padding-bottom:90px;color:#fff}
+/* TELA DE ABERTURA COM O LOGO */
+#splash{position:fixed;inset:0;background:#0a1930;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity .5s}
+#splash img{width:190px;height:190px;border-radius:38px;box-shadow:0 10px 40px #0008}
+#splash b{margin-top:16px;font-size:22px;letter-spacing:2px}
+#splash small{color:#ffcc00;margin-top:4px}
+.topo{background:#0a1930;padding:16px;text-align:center;border-bottom:2px solid #ffcc00}
+.logo-topo{width:82px;height:82px;border-radius:20px;border:2px solid #ffcc00;object-fit:cover}
+.perfil{display:flex;align-items:center;gap:12px;background:#122a52;margin:12px 14px;padding:12px;border-radius:16px;border:1px solid #1e3a68}
+.avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#ffe27a,#ffcc00);color:#0a1930;font-size:22px;font-weight:900;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.relogio-box{background:#fff;color:#0a1930;margin:0 14px;padding:16px;border-radius:18px;text-align:center}
+.relogio-big{font-size:42px;font-weight:900;color:#0a1930}
 .data-hoje{color:#666;font-size:13px}
-.card{background:#fff;margin:12px 14px;padding:14px;border-radius:16px;box-shadow:0 2px 10px #0001}
-.resumo{background:#0b1e3f;color:#fff;margin:12px 14px;padding:16px;border-radius:16px}
-.resumo b{color:#ffcc00}
-.resumo .valor{font-size:26px;font-weight:900;color:#00ff88}
-.titulo-card{font-weight:900;color:#0b1e3f;font-size:14px;margin-bottom:10px}
+.card{background:#fff;color:#222;margin:12px 14px;padding:14px;border-radius:16px}
+.resumo{background:linear-gradient(135deg,#122a52,#0a1930);border:1px solid #ffcc00;margin:12px 14px;padding:16px;border-radius:16px}
+.resumo b{color:#ffcc00}.resumo .valor{font-size:26px;font-weight:900;color:#00ff88}
+.titulo-card{font-weight:900;color:#0a1930;font-size:14px;margin-bottom:10px}
 .linha-ponto{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eee}
-.linha-ponto:last-child{border:0}
 .hora{font-weight:900;font-size:16px}
 .badge{font-size:11px;padding:4px 8px;border-radius:20px;font-weight:800}
 .ok{background:#e6f9ed;color:#0a7a33}.pendente{background:#fff3cd;color:#8a6d00}
 .mini{width:38px;height:38px;object-fit:cover;border-radius:8px}
 .btn-ponto{width:100%;padding:16px;border:0;border-radius:14px;font-weight:900;font-size:16px;margin-top:8px}
-.entrada{background:#0b1e3f;color:#fff}.saida{background:#ffcc00;color:#000}
-.almoco{background:#fff;color:#0b1e3f;border:2px solid #0b1e3f}
+.entrada{background:#0a1930;color:#ffcc00;border:1px solid #ffcc00}.saida{background:#ffcc00;color:#000}
+.almoco{background:#fff;color:#0a1930;border:2px solid #0a1930}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .btn-sec{padding:12px;border-radius:12px;border:0;font-weight:800;font-size:13px}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;padding:10px 0 14px;box-shadow:0 -2px 12px #0002;text-align:center;font-size:11px;color:#888}
-.nav b{color:#0b1e3f}
-.loc{font-size:11px;color:#0b1e3f;text-decoration:none;font-weight:bold}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0a1930;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;padding:10px 0 14px;border-top:2px solid #ffcc00;text-align:center;font-size:11px;color:#8ab4ff}
+.nav b{color:#ffcc00}
+.loc{font-size:11px;color:#0a1930;text-decoration:none;font-weight:bold}
 </style>
 </head>
 <body>
+
+<!-- SPLASH COM SEU LOGO -->
+<div id="splash">
+  <img src="icon.png">
+  <b>GRATIFLUXO</b>
+  <small>Ponto • Foto • Localização</small>
+</div>
+
 <div class="topo">
-  <div class="perfil">
-    <div class="avatar" id="avatar" onclick="trocarFotoPerfil()">M</div>
-    <div>
-      <b style="font-size:17px">Marcos Oliver</b><br>
-      <small style="color:#8ab4ff">Gratifluxo • R$ 8,00 / hora</small><br>
-      <small id="statusLoc" style="color:#ffcc00">📍 Localização: toque em Ativar</small>
-    </div>
+  <img src="icon.png" class="logo-topo">
+  <div style="margin-top:6px"><b style="letter-spacing:2px">GRATIFLUXO</b><br><small style="color:#ffcc00">Seu ponto com prova</small></div>
+</div>
+
+<div class="perfil">
+  <div class="avatar" id="avatar" onclick="trocarFotoPerfil()">M</div>
+  <div>
+    <b>Marcos Oliver</b><br>
+    <small style="color:#8ab4ff">R$ 8,00 / hora</small><br>
+    <small id="statusLoc" style="color:#ffcc00">📍 Toque em Ativar Localização</small>
   </div>
 </div>
 
@@ -63,7 +79,6 @@
     <button class="btn-ponto almoco" onclick="bater('almoco_ida')">🍽️ ALMOÇO SAÍDA</button>
     <button class="btn-ponto almoco" onclick="bater('almoco_volta')">↩️ ALMOÇO VOLTA</button>
   </div>
-  <p style="font-size:11px;color:#888;text-align:center;margin:8px 0 0">Salva foto + localização em todos os pontos</p>
 </div>
 
 <div class="card">
@@ -75,8 +90,8 @@
   <div class="titulo-card">📤 ENVIAR / BACKUP</div>
   <div class="grid2">
     <button class="btn-sec" style="background:#25D366;color:#fff" onclick="exportarZap()">📲 WhatsApp</button>
-    <button class="btn-sec" style="background:#0b1e3f;color:#fff" onclick="exportarCSV()">📥 Excel Holerite</button>
-    <button class="btn-sec" style="background:#eef2ff;color:#0b1e3f" onclick="fazerBackup()">💾 Backup</button>
+    <button class="btn-sec" style="background:#0a1930;color:#ffcc00" onclick="exportarCSV()">📥 Excel Holerite</button>
+    <button class="btn-sec" style="background:#eef2ff;color:#0a1930" onclick="fazerBackup()">💾 Backup</button>
     <button class="btn-sec" style="background:#fff3cd;color:#000" onclick="document.getElementById('f').click()">♻️ Restaurar</button>
     <input type="file" id="f" style="display:none" accept=".json" onchange="restaurar(this)">
   </div>
@@ -87,144 +102,35 @@
   <div><b>🏠<br>Início</b></div>
   <div onclick="window.scrollTo({top:200,behavior:'smooth'})">🕐<br>Ponto</div>
   <div onclick="exportarZap()">📲<br>Enviar</div>
-  <div onclick="alert('Gratifluxo v4 - R$ 8,00/hora')">⚙️<br>Mais</div>
+  <div onclick="alert('Gratifluxo v5')">⚙️<br>Mais</div>
 </div>
 
 <input type="file" id="camera" accept="image/*" capture="environment" style="display:none">
 <input type="file" id="fotoPerfil" accept="image/*" style="display:none" onchange="salvarPerfil(this)">
 
 <script>
-const VALOR_HORA = 8.00;
-let tipoPendente=''; let ultimaPos=null;
-
+const VALOR_HORA=8.00; let tipoPendente=''; let ultimaPos=null;
+setTimeout(()=>{document.getElementById('splash').style.opacity='0'; setTimeout(()=>document.getElementById('splash').remove(),500);},1800);
 function trocarFotoPerfil(){document.getElementById('fotoPerfil').click();}
-function salvarPerfil(inp){
-  let f=inp.files[0]; if(!f) return;
-  let r=new FileReader(); r.onload=e=>{
-    localStorage.setItem('gratifluxo_foto_perfil', e.target.result);
-    document.getElementById('avatar').innerHTML=`<img src="${e.target.result}" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`;
-  }; r.readAsDataURL(f);
-}
-let fotoSalva=localStorage.getItem('gratifluxo_foto_perfil');
-if(fotoSalva) document.getElementById('avatar').innerHTML=`<img src="${fotoSalva}" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`;
-
-function ativarLocalizacao(){
-  if(!navigator.geolocation){alert('Sem GPS');return;}
-  document.getElementById('statusLoc').textContent='📍 Pedindo... fecha balões do JetMAX!';
-  navigator.geolocation.getCurrentPosition(p=>{
-    ultimaPos=p.coords; document.getElementById('statusLoc').textContent='✅ Localização ATIVADA';
-    alert('Localização ativada!');
-  },()=>{document.getElementById('statusLoc').textContent='❌ Bloqueada - fecha os balões'; alert('Fecha o balão do JetMAX e tenta de novo');},{enableHighAccuracy:true,timeout:8000});
-}
-function bater(tipo){
-  tipoPendente=tipo;
-  if(ultimaPos){salvarPonto(tipo,ultimaPos.latitude,ultimaPos.longitude);return;}
-  if(navigator.geolocation){
-    navigator.geolocation.getCurrentPosition(p=>{ultimaPos=p.coords;salvarPonto(tipo,p.coords.latitude,p.coords.longitude);},()=>{salvarPonto(tipo,null,null);},{enableHighAccuracy:true,timeout:5000});
-  } else salvarPonto(tipo,null,null);
-}
-function salvarPonto(tipo,lat,lng){
-  const d=new Date(); const data=d.toLocaleDateString('pt-BR'); const hora=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}); const dia=d.toLocaleDateString('pt-BR',{weekday:'short'});
-  let dados=JSON.parse(localStorage.getItem('gratifluxo_pontos_v1')||'{}');
-  if(!dados[data]) dados[data]={dia,data,entrada:'',almoco_ida:'',almoco_volta:'',saida:'',fotos:{},locais:{}};
-  let chave=tipo==='almoco_ida'?'almoco_ida':tipo==='almoco_volta'?'almoco_volta':tipo;
-  dados[data][chave]=hora;
-  if(!dados[data].fotos) dados[data].fotos={}; if(!dados[data].locais) dados[data].locais={};
-  if(lat) dados[data].locais[chave]={lat,lng,link:`https://www.google.com/maps?q=${lat},${lng}`};
-  localStorage.setItem('gratifluxo_pontos_v1',JSON.stringify(dados)); render();
-  setTimeout(()=>{ if(confirm('Bateu '+tipo.toUpperCase()+' às '+hora+'! Tirar foto de prova?')) document.getElementById('camera').click(); },500);
-}
-document.getElementById('camera').addEventListener('change',function(e){
-  let file=e.target.files[0]; if(!file) return;
-  let reader=new FileReader(); reader.onload=ev=>{
-    let img=new Image(); img.onload=()=>{
-      let c=document.createElement('canvas'); let s=600/img.width; if(s>1)s=1; c.width=img.width*s; c.height=img.height*s;
-      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-      let dados=JSON.parse(localStorage.getItem('gratifluxo_pontos_v1')||'{}');
-      let data=new Date().toLocaleDateString('pt-BR'); if(!dados[data].fotos) dados[data].fotos={};
-      let chave=tipoPendente==='almoco_ida'?'almoco_ida':tipoPendente==='almoco_volta'?'almoco_volta':tipoPendente;
-      dados[data].fotos[chave]=c.toDataURL('image/jpeg',0.6);
-      localStorage.setItem('gratifluxo_pontos_v1',JSON.stringify(dados)); render(); alert('Foto salva!');
-    }; img.src=ev.target.result;
-  }; reader.readAsDataURL(file); e.target.value='';
-});
-function calc(r){
-  if(!r.entrada) return '--:--';
-  const toM=t=>{let[a,b]=t.split(':').map(Number);return a*60+b};
-  if(r.entrada&&r.saida){let tot=toM(r.saida)-toM(r.entrada);if(r.almoco_ida&&r.almoco_volta) tot-=toM(r.almoco_volta)-toM(r.almoco_ida);if(tot<0)tot+=1440;return String(Math.floor(tot/60)).padStart(2,'0')+':'+String(tot%60).padStart(2,'0');}
-  if(r.entrada&&r.almoco_ida){let tot=toM(r.almoco_ida)-toM(r.entrada);return String(Math.floor(tot/60)).padStart(2,'0')+':'+String(tot%60).padStart(2,'0')+'*';}
-  return '--:--';
-}
-// CORRIGIDO - NÃO DÁ MAIS NaN
-function calcMin(r){
-  let t=calc(r);
-  if(!t || t==='--:--' || t.includes('*') || t.includes('NaN')) return 0;
-  let partes=t.split(':');
-  let h=parseInt(partes[0]); let m=parseInt(partes[1]);
-  if(isNaN(h)||isNaN(m)) return 0;
-  return h*60+m;
-}
-function resumoMensalHTML(){
-  let dados=JSON.parse(localStorage.getItem('gratifluxo_pontos_v1')||'{}');
-  let lista=Object.values(dados);
-  let dias=lista.filter(r=>r.entrada).length;
-  let totalMin=0; lista.forEach(r=> totalMin+=calcMin(r));
-  if(isNaN(totalMin)) totalMin=0;
-  let horas=Math.floor(totalMin/60); let mins=totalMin%60;
-  let salario=(totalMin/60)*VALOR_HORA;
-  if(isNaN(salario)) salario=0;
-  let media=dias ? (totalMin/dias/60).toFixed(1) : '0.0';
-  return `<b>📊 RESUMO DO MÊS - P/ HOLERITE</b><br><br>
-  📅 Dias trabalhados: <b>${dias}</b><br>
-  ⏰ Total de horas: <b>${String(horas).padStart(2,'0')}:${String(mins).padStart(2,'0')}</b><br>
-  📋 Média por dia: <b>${media}h</b><br>
-  💵 Valor da hora: <b>R$ ${VALOR_HORA.toFixed(2).replace('.',',')}</b><br>
-  <div style="margin-top:8px">💰 Total a receber (estimado):</div>
-  <div class="valor">R$ ${salario.toFixed(2).replace('.',',')}</div>
-  <small style="color:#8ab4ff">* Sem desconto de INSS / faltas. Use para conferir seu holerite.</small>`;
-}
-function linha(label,chave,r){
-  if(!r[chave]) return `<div class="linha-ponto"><span>${label}</span><span class="badge pendente">Pendente</span></div>`;
-  let extra='';
-  if(r.fotos&&r.fotos[chave]) extra+=`<img src="${r.fotos[chave]}" class="mini" onclick="window.open(this.src)">`;
-  if(r.locais&&r.locais[chave]) extra+=`<a class="loc" target="_blank" href="${r.locais[chave].link}">📍 Mapa</a>`;
-  return `<div class="linha-ponto"><span>${label}<br>${extra}</span><span><span class="hora">${r[chave]}</span><br><span class="badge ok">Registrado</span></span></div>`;
-}
-function render(){
-  let dados=JSON.parse(localStorage.getItem('gratifluxo_pontos_v1')||'{}');
-  let lista=Object.values(dados).sort((a,b)=>{let [da,ma,aa]=a.data.split('/');let [db,mb,ab]=b.data.split('/');return new Date(aa,ma-1,da)-new Date(ab,mb-1,db)});
-  document.getElementById('resumoMensal').innerHTML=resumoMensalHTML();
-  document.getElementById('lista').innerHTML=lista.length?lista.map(r=>`<div style="margin-bottom:14px"><b>${r.data} - ${r.dia} • Total: ${calc(r)}</b>${linha('🟢 Entrada','entrada',r)}${linha('🍽️ Almoço Saída','almoco_ida',r)}${linha('↩️ Almoço Volta','almoco_volta',r)}${linha('🔴 Saída','saida',r)}</div>`).join(''):'<p style="color:#888;text-align:center">Nenhum ponto ainda</p>';
-}
-function exportarCSV(){
-  let dados=JSON.parse(localStorage.getItem('gratifluxo_pontos_v1')||'{}');let lista=Object.values(dados);if(!lista.length){alert('Sem dados');return}
-  let totalMin=0; lista.forEach(r=> totalMin+=calcMin(r));
-  let salario=(totalMin/60)*VALOR_HORA;
-  let csv='DIA;DATA;ENTRADA;ALMOCO SAIDA;ALMOCO VOLTA;SAIDA;TOTAL;VALOR HORA;TOTAL RECEBER\n';
-  lista.forEach(r=>csv+=`${r.dia};${r.data};${r.entrada};${r.almoco_ida};${r.almoco_volta};${r.saida};${calc(r)};;\n`);
-  csv+=`\nTOTAL DO MES;;; ; ; ;${Math.floor(totalMin/60)}:${String(totalMin%60).padStart(2,'0')};R$ ${VALOR_HORA};R$ ${salario.toFixed(2)}\n`;
-  let b=new Blob([csv],{type:'text/csv'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`gratifluxo-holerite-${new Date().toISOString().slice(0,10)}.csv`;a.click();
-}
-function exportarZap(){
-  let dados=JSON.parse(localStorage.getItem('gratifluxo_pontos_v1')||'{}');let lista=Object.values(dados);if(!lista.length){alert('Sem dados');return}
-  let totalMin=0; lista.forEach(r=> totalMin+=calcMin(r));
-  let salario=(totalMin/60)*VALOR_HORA;
-  let txt=`*GRATIFLUXO - HOLERITE*%0A%0A`;
-  txt+=`👤 Marcos Oliver%0A💵 Hora: R$ 8,00%0A📅 Dias: ${lista.length}%0A⏰ Total: ${Math.floor(totalMin/60)}:${String(totalMin%60).padStart(2,'0')}%0A💰 A receber: R$ ${salario.toFixed(2).replace('.',',')}%0A%0A`;
-  lista.forEach(r=>{txt+=`${r.data} ${r.dia} - Ent ${r.entrada} / Alm ${r.almoco_ida}-${r.almoco_volta} / Sai ${r.saida} = ${calc(r)}%0A`; if(r.locais?.entrada) txt+=`📍 ${encodeURIComponent(r.locais.entrada.link)}%0A`;});
-  window.open('https://wa.me/?text='+txt,'_blank');
-}
+function salvarPerfil(inp){let f=inp.files[0]; if(!f) return; let r=new FileReader(); r.onload=e=>{localStorage.setItem('gratifluxo_foto_perfil',e.target.result); document.getElementById('avatar').innerHTML=`<img src="${e.target.result}" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`;}; r.readAsDataURL(f);}
+let fotoSalva=localStorage.getItem('gratifluxo_foto_perfil'); if(fotoSalva) document.getElementById('avatar').innerHTML=`<img src="${fotoSalva}" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`;
+function ativarLocalizacao(){ if(!navigator.geolocation){alert('Sem GPS');return;} document.getElementById('statusLoc').textContent='📍 Pedindo... fecha balões do JetMAX!'; navigator.geolocation.getCurrentPosition(p=>{ultimaPos=p.coords; document.getElementById('statusLoc').textContent='✅ Localização ATIVADA'; alert('Localização ativada!');},()=>{document.getElementById('statusLoc').textContent='❌ Bloqueada - fecha os balões'; alert('Fecha o balão do JetMAX e tenta de novo');},{enableHighAccuracy:true,timeout:8000});}
+function bater(tipo){ tipoPendente=tipo; if(ultimaPos){salvarPonto(tipo,ultimaPos.latitude,ultimaPos.longitude);return;} if(navigator.geolocation){ navigator.geolocation.getCurrentPosition(p=>{ultimaPos=p.coords;salvarPonto(tipo,p.coords.latitude,p.coords.longitude);},()=>{salvarPonto(tipo,null,null);},{enableHighAccuracy:true,timeout:5000}); } else salvarPonto(tipo,null,null); }
+function salvarPonto(tipo,lat,lng){ const d=new Date(); const data=d.toLocaleDateString('pt-BR'); const hora=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}); const dia=d.toLocaleDateString('pt-BR',{weekday:'short'}); let dados=JSON.parse(localStorage.getItem('gratifluxo_pontos_v1')||'{}'); if(!dados[data]) dados[data]={dia,data,entrada:'',almoco_ida:'',almoco_volta:'',saida:'',fotos:{},locais:{}}; let chave=tipo==='almoco_ida'?'almoco_ida':tipo==='almoco_volta'?'almoco_volta':tipo; dados[data][chave]=hora; if(!dados[data].fotos) dados[data].fotos={}; if(!dados[data].locais) dados[data].locais={}; if(lat) dados[data].locais[chave]={lat,lng,link:`https://www.google.com/maps?q=${lat},${lng}`}; localStorage.setItem('gratifluxo_pontos_v1',JSON.stringify(dados)); render(); setTimeout(()=>{ if(confirm('Bateu '+tipo.toUpperCase()+' às '+hora+'! Tirar foto de prova?')) document.getElementById('camera').click(); },500); }
+document.getElementById('camera').addEventListener('change',function(e){ let file=e.target.files[0]; if(!file) return; let reader=new FileReader(); reader.onload=ev=>{ let img=new Image(); img.onload=()=>{ let c=document.createElement('canvas'); let s=600/img.width; if(s>1)s=1; c.width=img.width*s; c.height=img.height*s; c.getContext('2d').drawImage(img,0,0,c.width,c.height); let dados=JSON.parse(localStorage.getItem('gratifluxo_pontos_v1')||'{}'); let data=new Date().toLocaleDateString('pt-BR'); if(!dados[data].fotos) dados[data].fotos={}; let chave=tipoPendente==='almoco_ida'?'almoco_ida':tipoPendente==='almoco_volta'?'almoco_volta':tipoPendente; dados[data].fotos[chave]=c.toDataURL('image/jpeg',0.6); localStorage.setItem('gratifluxo_pontos_v1',JSON.stringify(dados)); render(); alert('Foto salva!'); }; img.src=ev.target.result; }; reader.readAsDataURL(file); e.target.value=''; });
+function calc(r){ if(!r.entrada) return '--:--'; const toM=t=>{let[a,b]=t.split(':').map(Number);return a*60+b}; if(r.entrada&&r.saida){let tot=toM(r.saida)-toM(r.entrada);if(r.almoco_ida&&r.almoco_volta) tot-=toM(r.almoco_volta)-toM(r.almoco_ida);if(tot<0)tot+=1440;return String(Math.floor(tot/60)).padStart(2,'0')+':'+String(tot%60).padStart(2,'0');} if(r.entrada&&r.almoco_ida){let tot=toM(r.almoco_ida)-toM(r.entrada);return String(Math.floor(tot/60)).padStart(2,'0')+':'+String(tot%60).padStart(2,'0')+'*';} return '--:--'; }
+function calcMin(r){ let t=calc(r); if(!t||t==='--:--'||t.includes('*')||t.includes('NaN')) return 0; let p=t.split(':'); let h=parseInt(p[0]); let m=parseInt(p[1]); if(isNaN(h)||isNaN(m)) return 0; return h*60+m; }
+function resumoMensalHTML(){ let dados=JSON.parse(localStorage.getItem('gratifluxo_pontos_v1')||'{}'); let lista=Object.values(dados); let dias=lista.filter(r=>r.entrada).length; let totalMin=0; lista.forEach(r=>totalMin+=calcMin(r)); if(isNaN(totalMin)) totalMin=0; let horas=Math.floor(totalMin/60); let mins=totalMin%60; let salario=(totalMin/60)*VALOR_HORA; if(isNaN(salario)) salario=0; let media=dias?(totalMin/dias/60).toFixed(1):'0.0'; return `<b>📊 RESUMO DO MÊS - P/ HOLERITE</b><br><br>📅 Dias: <b>${dias}</b><br>⏰ Total: <b>${String(horas).padStart(2,'0')}:${String(mins).padStart(2,'0')}</b><br>📋 Média: <b>${media}h</b><br>💵 Hora: <b>R$ 8,00</b><br><div style="margin-top:8px">💰 A receber:</div><div class="valor">R$ ${salario.toFixed(2).replace('.',',')}</div>`; }
+function linha(label,chave,r){ if(!r[chave]) return `<div class="linha-ponto"><span>${label}</span><span class="badge pendente">Pendente</span></div>`; let extra=''; if(r.fotos&&r.fotos[chave]) extra+=`<img src="${r.fotos[chave]}" class="mini" onclick="window.open(this.src)">`; if(r.locais&&r.locais[chave]) extra+=`<a class="loc" target="_blank" href="${r.locais[chave].link}">📍 Mapa</a>`; return `<div class="linha-ponto"><span>${label}<br>${extra}</span><span><span class="hora">${r[chave]}</span><br><span class="badge ok">Registrado</span></span></div>`; }
+function render(){ let dados=JSON.parse(localStorage.getItem('gratifluxo_pontos_v1')||'{}'); let lista=Object.values(dados).sort((a,b)=>{let [da,ma,aa]=a.data.split('/');let [db,mb,ab]=b.data.split('/');return new Date(aa,ma-1,da)-new Date(ab,mb-1,db)}); document.getElementById('resumoMensal').innerHTML=resumoMensalHTML(); document.getElementById('lista').innerHTML=lista.length?lista.map(r=>`<div style="margin-bottom:14px"><b>${r.data} - ${r.dia} • Total: ${calc(r)}</b>${linha('🟢 Entrada','entrada',r)}${linha('🍽️ Almoço Saída','almoco_ida',r)}${linha('↩️ Almoço Volta','almoco_volta',r)}${linha('🔴 Saída','saida',r)}</div>`).join(''):'<p style="color:#888;text-align:center">Nenhum ponto ainda</p>'; }
+function exportarCSV(){ let dados=JSON.parse(localStorage.getItem('gratifluxo_pontos_v1')||'{}');let lista=Object.values(dados);if(!lista.length){alert('Sem dados');return} let totalMin=0; lista.forEach(r=>totalMin+=calcMin(r)); let salario=(totalMin/60)*VALOR_HORA; let csv='DIA;DATA;ENTRADA;ALMOCO SAIDA;ALMOCO VOLTA;SAIDA;TOTAL\n'; lista.forEach(r=>csv+=`${r.dia};${r.data};${r.entrada};${r.almoco_ida};${r.almoco_volta};${r.saida};${calc(r)}\n`); csv+=`\nTOTAL;;; ; ; ;${Math.floor(totalMin/60)}:${String(totalMin%60).padStart(2,'0')} - R$ ${salario.toFixed(2)}\n`; let b=new Blob([csv],{type:'text/csv'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`gratifluxo-holerite.csv`;a.click(); }
+function exportarZap(){ let dados=JSON.parse(localStorage.getItem('gratifluxo_pontos_v1')||'{}');let lista=Object.values(dados);if(!lista.length){alert('Sem dados');return} let totalMin=0; lista.forEach(r=>totalMin+=calcMin(r)); let salario=(totalMin/60)*VALOR_HORA; let txt=`*GRATIFLUXO - HOLERITE*%0A%0A👤 Marcos Oliver%0A💵 Hora: R$ 8,00%0A📅 Dias: ${lista.length}%0A⏰ Total: ${Math.floor(totalMin/60)}:${String(totalMin%60).padStart(2,'0')}%0A💰 A receber: R$ ${salario.toFixed(2).replace('.',',')}%0A%0A`; lista.forEach(r=>{txt+=`${r.data} - Ent ${r.entrada} / Alm ${r.almoco_ida}-${r.almoco_volta} / Sai ${r.saida} = ${calc(r)}%0A`;}); window.open('https://wa.me/?text='+txt,'_blank'); }
 function fazerBackup(){let d=localStorage.getItem('gratifluxo_pontos_v1');if(!d){alert('Sem dados');return}let b=new Blob([d],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`backup.json`;a.click();}
 function restaurar(i){let f=i.files[0];if(!f)return;let r=new FileReader();r.onload=e=>{localStorage.setItem('gratifluxo_pontos_v1',e.target.result);render();alert('Restaurado!')};r.readAsText(f);}
 function limpar(){if(confirm('Zerar? Faça backup!')){localStorage.removeItem('gratifluxo_pontos_v1');render();}}
 function tick(){let d=new Date(); document.getElementById('relogio').textContent=d.toLocaleTimeString('pt-BR'); document.getElementById('dataHoje').textContent=d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});}
 setInterval(tick,1000); tick(); render();
 </script>
-<script>
-// REGISTRA O SW.JS PRA CONSEGUIR INSTALAR
-if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('./sw.js').catch(()=>{});
-}
-</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{});}</script>
 </body>
 </html>
